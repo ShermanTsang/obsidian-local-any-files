@@ -12,13 +12,13 @@ export class LinkReplacer {
 			
 			if (imagePattern.test(newText)) {
 				// If it's an image link, replace while preserving any alt text
-				newText = newText.replace(imagePattern, `![$1](${fileName})`);
+				newText = newText.replace(imagePattern, `![$1](${localPath})`);
 			} else if (linkPattern.test(newText)) {
 				// If it's a regular link, replace while preserving the link text
-				newText = newText.replace(linkPattern, `[$1](${fileName})`);
+				newText = newText.replace(linkPattern, `[$1](${localPath})`);
 			} else {
-				// If it's a direct URL, convert it to a regular markdown link
-				newText = newText.replace(originalLink, `[${fileName}](${fileName})`);
+				// If it's a direct URL, convert it to a regular markdown link with full path
+				newText = newText.replace(originalLink, `[${fileName}](${localPath})`);
 			}
 		}
 		return newText;

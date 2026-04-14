@@ -130,7 +130,8 @@ export class FileDownloader {
 		path = this.sanitizePath(path);
 		generatedFileName = this.sanitizePath(generatedFileName);
 
-		return `${path}/${generatedFileName}`;
+		const separator = path.endsWith('/') ? '' : '/';
+		return `${path}${separator}${generatedFileName}`;
 	}
 
 	async downloadFile(url: string, fileName: string, isMarkdownImage = false): Promise<DownloadResult> {

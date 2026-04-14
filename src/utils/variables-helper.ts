@@ -17,9 +17,10 @@ export interface PathVariables {
 export function generatePathVariables(documentPath: string): PathVariables {
     const now = new Date();
     const filename = documentPath.split('/').pop() || 'untitled';
+    const directory = documentPath.substring(0, documentPath.lastIndexOf('/')) || '';
     
     return {
-        path: documentPath,
+        path: directory,
         notename: filename,
         date: now.toISOString().split('T')[0],
         time: now.toISOString().split('T')[1].split('.')[0].replace(/:/g, '-'),
